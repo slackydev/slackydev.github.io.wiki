@@ -1,6 +1,9 @@
 This wiki refers to:
 https://gist.github.com/slackydev/9da5b818db0ecd89aa846af999db5314
 
+You can see it in action here:
+https://i.giphy.com/8nwVZiukGLZe5njsmE.webp
+
 This solution assumes that you have an anchor that is either perpendicular or parallel to the door. 
 
 **Closed door as parallel to an anchor**
@@ -144,3 +147,6 @@ The regions to look for an anchor can be look at like this:
 The curve marked in black is the direction of the door, how it opens in my example. Due to this the arc marked in green is where you want to look for an anchor. While the area marked in red will cause the anchor to fail. 
 This is not a perfectly accurate description, but should give you a decent pinpoint when solving for your door. Generally speaking, just avoid getting close to diagonals, as they will not work with this design, a diagonal anchor will cause the distance to never change between door states.
 
+----
+
+When dealing with anchors that get closer to a diagonal, because you can't find any better reliable anchor you may need to rotate the camera a few times while debugging the distances, and tweak the split distance. This can often be done by eyeballing it, at least after a bit of practice.
