@@ -39,7 +39,7 @@ Argument description:
 
 So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
 The difference between the two states is `90-75=15px`. You may therefor now think that `7px` or `8px` is the cutoff, however it's 
-a bit more involved than that. The code now transforms these two coordinates into 2d space using minimap-to-mainscreen. This transform makes the code invariable to zoom level.
+a bit more involved than that. The code now transforms these two coordinates into 2d space using minimap-to-mainscreen. This transform makes the code invariable to zoom level, since the minimap isn't affected by zoom.
 
 So at the top of the code you find
 > `{$DEFINE DOOR_DEBUG_DISTANCE}`
