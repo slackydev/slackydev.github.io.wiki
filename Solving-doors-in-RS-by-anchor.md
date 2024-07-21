@@ -29,4 +29,9 @@ The function itself looks like:
   if the method fails it will return `dsUndefined`, otherwise dsFalse; `ds` is short for doorstate 
 ```
 
-So for our example we get very a clear cutoff-point.
+So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
+The difference between the two states is `90-75=15px`. So we should be able to use `82px` or `83px` as the cutoff very reliably. 
+
+When we set `UseMean=False` the method will use the closest points in the two TPAs. So the pixel in the anchor that is nearest the door, and the pixel in the door that is nearest the anchor. This produces a very reliable, consistent distance measure when you can reliably capture the door and acnhor TPAs.
+
+If we set `UseMean=True` then the middle point of the door and the middle point of the anchor will be used for our distance measurement.
