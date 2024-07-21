@@ -14,9 +14,9 @@ This solution assumes that you have an anchor that is either perpendicular or pa
 This is the basis of this concept.
 
 The function itself looks like:
+
 `function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;`
 
-```
   Input: 
   Door:   The TPA of the door
   Anchor: The TPA of the Anchor
