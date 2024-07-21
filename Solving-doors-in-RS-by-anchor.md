@@ -4,9 +4,11 @@ https://gist.github.com/slackydev/9da5b818db0ecd89aa846af999db5314
 This solution assumes that you have an anchor that is either perpendicular or parallel to the door. 
 
 Closed door as parallel to an anchor
+
 ![image](https://github.com/user-attachments/assets/3b05dc9f-d68c-4d5d-8e97-bcf658ad8597)
 
 Open door as perpendicular to anchor showing it's distance
+
 ![image](https://github.com/user-attachments/assets/bad41b92-d08d-4ee8-b7c3-49bfc7e7a92d)
 
 This is the basis of this concept.
