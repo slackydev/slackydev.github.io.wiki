@@ -15,8 +15,10 @@ This is the basis of this concept.
 
 The function itself looks like:
 
-`function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;`
-
+````pascal
+function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;
+```
+```
   Input: 
   Door:   The TPA of the door
   Anchor: The TPA of the Anchor
