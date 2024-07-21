@@ -150,3 +150,12 @@ This is not a perfectly accurate description, but should give you a decent pinpo
 ----
 
 When dealing with anchors that get closer to a diagonal, because you can't find any better reliable anchor you may need to rotate the camera a few times while debugging the distances, and tweak the split distance. This can often be done by eyeballing it, at least after a bit of practice.
+
+---
+
+Looking back at the function definition:
+```pascal
+function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;
+```
+
+I want to look at the parameter named `Inverse`, the code assumes that the closed door is parallel to an anchor (nob points towards anchor). However if the door is open when it is parallel to the anchor you need to set `Inverse` to True. 
