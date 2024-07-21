@@ -138,7 +138,7 @@ Then there is the color-finding, as described you want to pass it the color of t
 
 Picking an anchor, anchors should be an easy to find item that is in visible range from where you want to open the door from, that is also visible from the angles your script operates from. Often you want to pick something very distinctive, i chose the sign in my example since that sign will _never_ change color, it will always be in the same position as well, and is perfectly parallel to the closed door, this is an optimal result.
 
-Anchor should always be parallel to the closed door, or parallel to the door when it's open. Meaning the nob on the door should point towards the anchor. Naturally finding such a perfect anchor is not always possible. But if the anchor is facing away from the door(nob) when it's closed it will not work at all.
+Anchor should always be parallel to the closed door, or parallel to the door when it's open. Meaning the knob on the door should point towards the anchor. Naturally finding such a perfect anchor is not always possible. But if the anchor is facing away from the door(knob) when it's closed it will not work at all.
 
 The regions to look for an anchor can be look at like this:
 
@@ -158,4 +158,4 @@ Looking back at the function definition:
 function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;
 ```
 
-I want to look at the parameter named `Inverse`, the code assumes that the closed door is parallel to an anchor (nob points towards anchor). However if the door is open when it is parallel to the anchor you need to set `Inverse` to True. 
+I want to look at the parameter named `Inverse`, the code assumes that the closed door is parallel to an anchor (knob points towards anchor). However if the door is open when it is parallel to the anchor you need to set `Inverse` to True. 
