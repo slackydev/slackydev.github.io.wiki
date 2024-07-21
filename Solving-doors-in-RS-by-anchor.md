@@ -14,9 +14,8 @@ This solution assumes that you have an anchor that is either perpendicular or pa
 This is the basis of this concept.
 
 The function itself looks like:
-````pascal
+```pascal
 function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;
-
 ```
 
 Argument description:
@@ -33,18 +32,25 @@ Argument description:
   if the method fails it will return `dsUndefined`, otherwise dsFalse; `ds` is short for doorstate 
 ```
 
+-----
+
 So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
 The difference between the two states is `90-75=15px`. So we should be able to use `82px` or `83px` as the cutoff very reliably. 
 > `state := IsDoorOpen(Door, Anchor, 82, False, False);`
 
 When we set `UseMean=False` the method will use the closest points in the two TPAs. So the pixel in the anchor that is nearest the door, and the pixel in the door that is nearest the anchor. This produces a very reliable, consistent distance measure when you can reliably capture the door and acnhor TPAs.
 
+![image](https://github.com/user-attachments/assets/3b05dc9f-d68c-4d5d-8e97-bcf658ad8597)
+![image](https://github.com/user-attachments/assets/bad41b92-d08d-4ee8-b7c3-49bfc7e7a92d)
+
+-----
+
 If we set `UseMean=True` then the middle point of the door and the middle point of the anchor will be used for our distance measurement, as shown in the images.
 
 ![image](https://github.com/user-attachments/assets/1b803ee0-ae34-4b0e-a801-f2d61f277e4a)
 ![image](https://github.com/user-attachments/assets/aa95dee1-9f46-46c0-af21-aa71c97eaffb)
 
-Also here we got very good difference between the anchor and door in the states, 108px, and 93px. But this is actually more prone to error as the TPA will fluctuate more with varying distance to the door and varying compass angles. So you have been warned.
+Also here we got very good difference between the anchor and door in the states, 108px, and 93px. But this is actually more prone to error as the TPA will fluctuate more with varying distance to the door and different compass angles, since the mean is computed in two dimensions, while the game distance and angle is actually projected in 3 dimensions. So you have been warned.
 
 108-93 gives us a mean 93+(108-93)/2 = 100px. 
 > `state := IsDoorOpen(Door, Anchor, 100, False, True);`
