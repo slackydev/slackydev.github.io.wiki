@@ -35,8 +35,8 @@ Argument description:
 -----
 
 So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
-The difference between the two states is `90-75=15px`. So we should be able to use `82px` or `83px` as the cutoff very reliably. 
-> `state := IsDoorOpen(Door, Anchor, 82, False, False);`
+The difference between the two states is `90-75=15px`. So we should be able to use `7px` or `8px` as the cutoff very reliably. 
+> `state := IsDoorOpen(Door, Anchor, 7, False, False);`
 
 When we set `UseMean=False` the method will use the closest points in the two TPAs. So the pixel in the anchor that is nearest the door, and the pixel in the door that is nearest the anchor. This produces a very reliable, consistent distance measure when you can reliably capture the door and acnhor TPAs.
 
@@ -52,6 +52,8 @@ If we set `UseMean=True` then the middle point of the door and the middle point 
 
 Also here we got very good difference between the anchor and door in the states, 108px, and 93px. But this is actually more prone to error as the TPA will fluctuate more with varying distance to the door and different compass angles, since the mean is computed in two dimensions, while the game distance and angle is actually projected in 3 dimensions. So you have been warned.
 
-108-93 gives us a mean 93+(108-93)/2 = 100px. 
+108-93 gives us a mean (108-93)/2 = 7.5px. 
 > `state := IsDoorOpen(Door, Anchor, 100, False, True);`
+
+-----
 
