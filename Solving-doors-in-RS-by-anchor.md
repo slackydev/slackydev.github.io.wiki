@@ -142,7 +142,7 @@ Anchor should always be parallel to the closed door, or parallel to the door whe
 
 The regions to look for an anchor can be look at like this:
 
-![image](https://github.com/user-attachments/assets/6cfbbafc-2cef-43a1-9db2-71d1faede414)
+![image](https://github.com/user-attachments/assets/938747dc-8ba0-42a4-b47c-6b9b0ce75b58)
 
 The curve marked in black is the direction of the door, how it opens in my example. Due to this the arc marked in green is where you want to look for an anchor. While the area marked in red will cause the anchor to fail. 
 This is not a perfectly accurate description, but should give you a decent pinpoint when solving for your door. Generally speaking, just avoid getting close to diagonals, as they will not work with this design, a diagonal anchor will cause the distance to never change between door states.
