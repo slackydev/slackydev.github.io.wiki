@@ -78,4 +78,48 @@ Also here we got very good difference between the anchor and door in the states,
 > `state := IsDoorOpen(Door, Anchor, 15.2, False, True);`
 
 -----
+Let's have a peek at the finder code, you can use your own finders, but i'll just walk through the finding that is built in.
+
+```pascal
+procedure FindDoorAndAnchor(WorldPos: TPoint; out Door, Anchor: TPointArray);
+var
+  ledger: TPointArray;
+  ATPA: T2DPointArray;
+  AnchorSearchBox, DoorSearchBox: TBox;
+begin
+  // rough area of where the anchor and door is (world map coordinates)
+  AnchorSearchBox := RSW.GetTileMSEx(WorldPos, [4262, 1964]).Expand(30).Bounds();
+  DoorSearchBox   := RSW.GetTileMSEx(WorldPos, [4248, 1958]).Expand(30).Bounds();
+
+  DoorSearchBox.LimitTo(MainScreen.Bounds);
+  AnchorSearchBox.LimitTo(MainScreen.Bounds);
+
+  // find the anchor, and the door tpas (regular color-data from ACA)
+  srl.FindColors(anchor, CTS2(12308179, 1, 0.01, 0.01), AnchorSearchBox);
+  srl.FindColors(door,   CTS2(2060172, 10, 0.06, 1.33), DoorSearchBox);
+
+  // basic noise filtering
+  ATPA := door.Erode(1).Grow(1).Cluster(2);
+  door := ATPA.Biggest();
+
+  // basic noise filtering, small object, so I dont erode noise.
+  ATPA := anchor.Cluster(2);
+  anchor := ATPA.Biggest();
+end;
+```
+
+First we define where the anchor is in terms of world coord, and where the door is in terms of world coord.
+[4262, 1964], [4248, 1958] are the world coord positions for anchor and door respectively. Replace this with your locations.
+```pascal
+  AnchorSearchBox := RSW.GetTileMSEx(WorldPos, [4262, 1964]).Expand(30).Bounds();
+  DoorSearchBox   := RSW.GetTileMSEx(WorldPos, [4248, 1958]).Expand(30).Bounds();
+```
+
+```pascal
+function TRSWalker.GetTileMSEx(Me, Loc: TPoint; Height:Double=0; Offx,Offy:Double=0): TRectangle; 
+```
+GetTileMSEx takes a high as well, for rough estimate, if your anchor is higher up than ground level you probably want to pass it's height (roughly). The top of a desk is about `4` high, while the top of a door is about `8` high. Often you can just drop passing height for our usage, but tweaking these may actually result in slightly better finding, notably when you pass anchor's height. Door is not as important, but passing 4 (average of the door height) may yield better finding. 
+
+But instead if that I actually just call .Expand(30) for both in the above code to get a larger search area. You can therefor leave this as is I guess.
+
 
