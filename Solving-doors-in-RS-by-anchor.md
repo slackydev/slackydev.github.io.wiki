@@ -18,6 +18,8 @@ The function itself looks like:
 ````pascal
 function IsDoorOpen(Door, Anchor: TPointArray; Split: Double; Inverse: Boolean = False; UseMean: Boolean = False): EDoorState;
 ```
+
+Argument description:
 ```
   Input: 
   Door:   The TPA of the door
