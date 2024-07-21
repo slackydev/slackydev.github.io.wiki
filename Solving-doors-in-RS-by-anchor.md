@@ -36,7 +36,7 @@ Argument description:
 
 So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
 The difference between the two states is `90-75=15px`. You may therefor now think that `7px` or `8px` is the cutoff, however it's 
-a bit more involved than that. The code now transforms these two coordinates into 2d space using minimap-to-mainscreen.
+a bit more involved than that. The code now transforms these two coordinates into 2d space using minimap-to-mainscreen. This transform makes the code invariable to zoom level.
 
 So at the top of the code you find
 > `{$DEFINE DOOR_DEBUG_DISTANCE}`
@@ -122,4 +122,24 @@ GetTileMSEx takes a high as well, for rough estimate, if your anchor is higher u
 
 But instead if that I actually just call .Expand(30) for both in the above code to get a larger search area. You can therefor leave this as is I guess.
 
+```pascal
+  // find the anchor, and the door tpas (regular color-data from ACA)
+  srl.FindColors(anchor, CTS2(1776416, 1,  0.01, 0.01), AnchorSearchBox);
+  srl.FindColors(door,   CTS2(1993096, 13, 0.08, 1.02), DoorSearchBox);
+```
+Then there is the color-finding, as described you want to pass it the color of the anchor (first one) and the color of the door (second one). For  this ACA in simba will help you a lot! You want to do this for both the anchor and the door.
+
+![image](https://github.com/user-attachments/assets/c773c1cf-b322-4bd7-a5a7-aabf68a525c9)
+
+----
+
+Picking an anchor, anchors should be an easy to find item that is in visible range from where you want to open the door from, that is also visible from the angles your script operates from. Often you want to pick something very distinctive, i chose the sign in my example since that sign will _never_ change color, it will always be in the same position as well, and is perfectly parallel to the closed door, this is an optimal result.
+
+Anchor should always be parallel to the closed door, or parallel to the door when it's open. Meaning the nob on the door should point towards the anchor. Naturally finding such a perfect anchor is not always possible. But if the anchor is facing away from the door(nob) when it's closed it will not work at all.
+
+The regions to look for an anchor can be look at like this:
+
+![image](https://github.com/user-attachments/assets/6cfbbafc-2cef-43a1-9db2-71d1faede414)
+
+The curve marked in black is the direction of the door, how it opens in my example. Due to this the areas marked in green is where you want to look for an anchor. While the area marked in red will cause the anchor to fail.
 
