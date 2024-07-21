@@ -35,10 +35,27 @@ Argument description:
 -----
 
 So for our example we get very a clear cutoff-point. Open door is registered as 75px, and a closed door registers as 90px. 
-The difference between the two states is `90-75=15px`. So we should be able to use `7px` or `8px` as the cutoff very reliably. 
-> `state := IsDoorOpen(Door, Anchor, 7, False, False);`
+The difference between the two states is `90-75=15px`. You may therefor now think that `7px` or `8px` is the cutoff, however it's 
+a bit more involved than that. The code now transforms these two coordinates into 2d space using minimap-to-mainscreen.
 
-When we set `UseMean=False` the method will use the closest points in the two TPAs. So the pixel in the anchor that is nearest the door, and the pixel in the door that is nearest the anchor. This produces a very reliable, consistent distance measure when you can reliably capture the door and acnhor TPAs.
+So at the top of the code you find
+> `{$DEFINE DOOR_DEBUG_DISTANCE}`
+
+This plots the actual distance number in 2d minimap space from anchor to the door. So in this example we get:
+
+> `10.58017063` and `14.25140381` pixels in 2d minimap space.
+
+Now the cutoff is roughly the middle of those usually. 
+```
+> 14.25140381 - 10.58017063 = 3.67123318
+> 3.67123318 / 2            = 1.83561659
+> 10.58017063 + 1.83561659  = 12.41578722
+``` 
+We now know the cutoff is about 12.4
+
+> `state := IsDoorOpen(Door, Anchor, 12.4, False, False);`
+
+When we set `UseMean=False` the method will use the closest points in the two TPAs. So the pixel in the anchor that is nearest the door, and the pixel in the door that is nearest the anchor. This produces a very reliable, consistent distance measure when you can reliably capture the door and anchor TPAs.
 
 ![image](https://github.com/user-attachments/assets/3b05dc9f-d68c-4d5d-8e97-bcf658ad8597)
 ![image](https://github.com/user-attachments/assets/bad41b92-d08d-4ee8-b7c3-49bfc7e7a92d)
@@ -50,10 +67,15 @@ If we set `UseMean=True` then the middle point of the door and the middle point 
 ![image](https://github.com/user-attachments/assets/1b803ee0-ae34-4b0e-a801-f2d61f277e4a)
 ![image](https://github.com/user-attachments/assets/aa95dee1-9f46-46c0-af21-aa71c97eaffb)
 
-Also here we got very good difference between the anchor and door in the states, 108px, and 93px. But this is actually more prone to error as the TPA will fluctuate more with varying distance to the door and different compass angles, since the mean is computed in two dimensions, while the game distance and angle is actually projected in 3 dimensions. So you have been warned.
+Also here we got very good difference between the anchor and door in the states, 108px, and 93px. But this is actually more prone to error as the TPA will fluctuate more with varying distance to the door and different compass angles, since the mean is computed in two dimensions, while the game distance and angle is actually projected in 3 dimensions. So you have been warned. We counter some of this error by converting to minimap space, but this works much better for when we dont set `UseMean=True`.
 
-108-93 gives us a mean (108-93)/2 = 7.5px. 
-> `state := IsDoorOpen(Door, Anchor, 100, False, True);`
+```
+> 16.11234665 - 14.2799902 = 3.67123318
+> 1.83235645 / 2           = 0.916178225
+> 14.2799902 + 0.916178225 = 15.196168425
+``` 
+
+> `state := IsDoorOpen(Door, Anchor, 15.2, False, True);`
 
 -----
 
