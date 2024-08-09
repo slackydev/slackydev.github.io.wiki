@@ -1,5 +1,7 @@
 Hi. Slacky here. I dabble a fair bit in [Computational geometry](https://en.wikipedia.org/wiki/Computational_geometry), where I have implemented numerous custom algorithms for well known problems, often problems that are not as well defined, but also those which are.
 
+Here's a snapshot of algorithms I've made.
+
 [Skeletonization](https://en.wikipedia.org/wiki/Topological_skeleton)
 -----------------------------------------------------------------------
 ![image](https://github.com/user-attachments/assets/e6f0dcd4-ab33-49b4-8662-adca72f38e03)
@@ -16,6 +18,8 @@ Efficient spatial 2d clustering algorithm for separating groups of points by dis
 ![image](https://github.com/user-attachments/assets/d336bae1-1dfc-43f1-8070-540a480cb046)
 
 https://github.com/slackydev/SimbaExt/blob/master/DLL%20Source/SimbaExt/src/PointTools.pas#L1493-L1501
+
+This algorithm has been used for various computer vision tasks, and performs well, and has been optimized more by others in separate implementations.
 
 Just for fun I've made a very simple recursive O(n^2) variant:
 https://gist.github.com/slackydev/fcfd4bf27f3eb3c90c465cc8fe6e8952
