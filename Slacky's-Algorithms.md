@@ -24,7 +24,7 @@ This algorithm has been used for various computer vision tasks, and performs wel
 Just for fun I've made a very simple recursive O(n^2) variant:
 https://gist.github.com/slackydev/fcfd4bf27f3eb3c90c465cc8fe6e8952
 
-Which can actually be implemented using a KD-tree (here in Pascal):
+Which can actually be implemented using a KD-tree (here in Pascal), even though it uses a KD-tree, this variant also grows roughly quadratic in worst case which happens when most or all points are a single group:
 https://gist.github.com/slackydev/1e4c6131ae78f7a50cab9ecd745c2030
 
 [MinAreaCircle](https://en.wikipedia.org/wiki/Smallest-circle_problem)
