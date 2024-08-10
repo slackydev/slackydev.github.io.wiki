@@ -45,7 +45,7 @@ Two approximating algorithms for generating a fitting concave polygon from a set
 https://gist.github.com/slackydev/5e6ac4b07cbec895baf4e7eb0faeff13
 
 
-* ConvexityDefects
+ConvexityDefects
 ------------------
 Image shows convexity defects based on concavehull algorithm shown above, wrapped with convexhull.
 
