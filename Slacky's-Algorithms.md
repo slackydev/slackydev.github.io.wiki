@@ -4,6 +4,8 @@ Here's a snapshot of algorithms I've made.
 
 [Skeletonization](https://en.wikipedia.org/wiki/Topological_skeleton)
 -----------------------------------------------------------------------
+Efficient algorithm for skeletonization - does not guarantee connected skeleton but usually produces one.
+
 ![image](https://github.com/user-attachments/assets/e6f0dcd4-ab33-49b4-8662-adca72f38e03)
 
 https://gist.github.com/slackydev/316cc8f862b33108222aab8f1cc0da72
